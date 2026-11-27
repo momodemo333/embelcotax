@@ -1,0 +1,4 @@
+-- Copyright (C) 2026 E-dem SRL <support@e-dem.com>
+-- GPL v3 or later. Table of the module emBelcotax (Belcotax 281.50).
+
+ALTER TABLE llx_embelcotax_declaration ADD UNIQUE INDEX uk_embelcotax_declaration (entity, year);

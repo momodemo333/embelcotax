@@ -1,0 +1,27 @@
+{
+  "$id": "urn:r:x:1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "title": "Delete Resource",
+  "properties": {
+    "$s": {
+      "title": "Schema",
+      "const": "urn:r:x:1"
+    },
+    "k": {
+      "title": "Key",
+      "description": "Key used to refer to the resource",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 255,
+      "examples": [
+        "PER-12345"
+      ]
+    }
+  },
+  "additionalProperties" : false,
+  "required": [
+    "$s",
+    "k"
+  ]
+}

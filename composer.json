@@ -1,0 +1,34 @@
+{
+    "name": "e-dem/embelcotax",
+    "description": "Belgian 281.50 tax forms (fees, commissions, benefits in kind) and Belcotax-on-web file for Dolibarr ERP/CRM",
+    "type": "dolibarr-module",
+    "license": "GPL-3.0-or-later",
+    "homepage": "https://github.com/momodemo333/embelcotax",
+    "authors": [
+        {
+            "name": "Morgan Demoulin (E-dem SRL)",
+            "email": "morgan@e-dem.com",
+            "homepage": "https://www.e-dem.com",
+            "role": "Developer"
+        }
+    ],
+    "support": {
+        "email": "support@e-dem.com",
+        "issues": "https://github.com/momodemo333/embelcotax/issues",
+        "source": "https://github.com/momodemo333/embelcotax"
+    },
+    "require": {
+        "php": ">=8.1"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^9.5"
+    },
+    "autoload": {
+        "classmap": [
+            "class/"
+        ]
+    },
+    "config": {
+        "sort-packages": true
+    }
+}

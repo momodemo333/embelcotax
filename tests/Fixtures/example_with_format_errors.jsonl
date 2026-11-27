@@ -1,0 +1,4 @@
+{"$s": "urn:r:d:c:1:fr", "k": "testContactData", "fn": ["FirstName1", "FirstName2"], "ln": ["LastName1", "LastName2"], "e": "test@test.be", "l": "nl"}
+{"$s": "urn:r:d:o:1:fr", "k": "testOrganisation", "i": {"cbein": "0308357159"}, "n": {"fr": "Finances", "nl": "Financi\u00ebn", "de": "Finanzen"}, "f": "FPS", "a": {"b": "1", "n": "33 \u00a0", "s": "Boulevard du Roi AlbertII", "c": "Schaerbeek", "p": "1030", "l": "150"}}
+{"$s": "urn:r:d:p:1:fr", "k": "testPersonWithNn", "i": {"ssin": "99090999997"}, "fn": ["FirstName"], "ln": ["LastName"], "a": {"b": "1", "n": "33 \u00a0", "s": "Boulevard du Roi AlbertII", "c": "Schaerbeek", "p": "1030", "l": "150"}}
+{"$s": "urn:f:d:2026:10:2", "2076": "100.0", "2099": ["A", "B"], "b": "testPersonWithNn", "c": "testContactData", "d": "testOrganisation", "k": "bc060677-b166-4db8-9fc2-41e7611d0e1e"}
