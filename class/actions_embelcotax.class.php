@@ -55,7 +55,7 @@ class ActionsEmbelcotax
 			return 0;
 		}
 		// Literal version first: no class loaded on every page once up to date.
-		if (getDolGlobalString('EMBELCOTAX_DB_VERSION') !== '1.0.0') {
+		if (getDolGlobalString('EMBELCOTAX_DB_VERSION') !== '1.0.1') {
 			dol_include_once('/embelcotax/class/embelcotaxmigrations.class.php');
 			if (getDolGlobalString('EMBELCOTAX_DB_VERSION') !== EmbelcotaxMigrations::MODULE_VERSION) {
 				EmbelcotaxMigrations::runIfNeeded($this->db);

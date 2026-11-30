@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1 — 2026-11-30
+
+The update check now sends anonymous statistics (version of the module, of
+Dolibarr and of PHP, installation identifier hashed one way, not reversible).
+The version file moves from GitHub to e-dem.com. No other change.
+
 ## 1.0.0 — 2026-11-27
 
 First public release (GPL v3).

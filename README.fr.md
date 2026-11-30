@@ -125,6 +125,21 @@ enregistrez l'envoi. Voir le [guide d'utilisation](docs/USER-GUIDE.md).
 - Le traitement des sociétés établies hors EEE (abonnements logiciels, par
   exemple) est à confirmer avec votre comptable.
 
+## Confidentialité
+
+Le module ne fait aucun appel réseau de lui-même. Quand Dolibarr vérifie les
+mises à jour (Configuration > Modules > « Vérifier les mises à jour », ou de
+lui-même si `CHECKLASTVERSION_EXTERNALMODULE` est activé), il lit la dernière
+version sur e-dem.com. Depuis la version 1.0.1, cette vérification des mises à jour
+transmet des statistiques anonymes : version du module, de Dolibarr et de PHP
+(majeure.mineure), mode production ou développement, et un identifiant
+d'installation haché non réversible (SHA-256 de l'`instance_unique_id` de
+Dolibarr, qui ne quitte jamais votre serveur). Aucun nom de société, e-mail,
+adresse de votre Dolibarr, nom d'hôte ni chemin n'est transmis, et e-dem.com ne
+conserve qu'un préfixe d'IP tronqué. Rien n'est envoyé en dehors d'une
+vérification des mises à jour. Voir la
+[politique de confidentialité d'e-dem.com](https://www.e-dem.com/fr/politique-confidentialite).
+
 ## Avertissement
 
 emBelcotax vous aide à préparer vos fiches 281.50. **Vous et votre comptable

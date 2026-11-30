@@ -25,7 +25,7 @@ dol_include_once('/embelcotax/class/embelcotaxmigrationhelper.class.php');
 class EmbelcotaxMigrations
 {
 	/** Keep in sync with modEmbelcotax::$version */
-	const MODULE_VERSION = '1.0.0';
+	const MODULE_VERSION = '1.0.1';
 
 	/** Tables of the module, in creation order */
 	const TABLES = array('embelcotax_beneficiary', 'embelcotax_rule', 'embelcotax_declaration', 'embelcotax_fiche', 'embelcotax_log');
