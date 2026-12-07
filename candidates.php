@@ -47,6 +47,9 @@ $langs->loadLangs(array('bills', 'companies', 'embelcotax@embelcotax'));
 if (!isModEnabled('embelcotax') || !$user->hasRight('embelcotax', 'read')) {
 	accessforbidden();
 }
+embelcotaxRefuseExternal($user);
+// null = every third party; otherwise only those the user is sales representative of.
+$allowedSocids = embelcotaxAllowedSocids($db, $user);
 $canWrite = $user->hasRight('embelcotax', 'write');
 
 $nowYear = (int) dol_print_date(dol_now(), '%Y');
@@ -64,6 +67,9 @@ if (in_array($action, array('setyes', 'setno', 'setundecided'), true) && $canWri
 	// Only suppliers listed for this year (existing, current entity).
 	$repoCheck = new EmbelcotaxRepository($db, $conf->entity);
 	$allowed = array_keys($repoCheck->getCandidates($year));
+	if ($allowedSocids !== null) {
+		$allowed = array_values(array_intersect($allowed, $allowedSocids));
+	}
 	$socids = array_values(array_intersect(array_map('intval', (array) GETPOST('toselect', 'array')), $allowed));
 	$subject = array('setyes' => 'yes', 'setno' => 'no', 'setundecided' => '')[$action];
 	$n = EmbelcotaxBeneficiary::setSubject($db, $socids, $subject, $user);
@@ -78,6 +84,9 @@ if (in_array($action, array('setyes', 'setno', 'setundecided'), true) && $canWri
 
 $repo = new EmbelcotaxRepository($db, $conf->entity);
 $candidates = $repo->getCandidates($year);
+if ($allowedSocids !== null) {
+	$candidates = array_intersect_key($candidates, array_flip($allowedSocids));
+}
 $counts = array('undecided' => 0, 'yes' => 0, 'no' => 0, 'all' => count($candidates));
 foreach ($candidates as $c) {
 	$counts[$c['subject'] === null || $c['subject'] === '' ? 'undecided' : $c['subject']]++;

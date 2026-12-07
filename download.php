@@ -47,6 +47,8 @@ if (!isModEnabled('embelcotax') || !$user->hasRight('embelcotax', 'read')) {
 	accessforbidden();
 }
 $langs->loadLangs(array('main', 'embelcotax@embelcotax'));
+embelcotaxRefuseExternal($user);
+$allowedSocids = embelcotaxAllowedSocids($db, $user);
 
 $decl = new EmbelcotaxDeclaration($db);
 if ($decl->fetch(GETPOSTINT('id')) <= 0) {
@@ -86,11 +88,26 @@ if ($type === 'jsonl' || $type === 'correction') {
 	$decl->log($user, 'download', basename($name));
 	embelcotaxSend((string) file_get_contents($file), $name, 'application/jsonl; charset=utf-8');
 } elseif ($type === 'csv') {
+	// Every beneficiary of the year: only for a user who may see all third parties.
+	if ($allowedSocids !== null) {
+		accessforbidden($langs->trans('EBTNeedAllThirdParties'));
+	}
 	$export = new EmbelcotaxExport($decl, $user->hasRight('embelcotax', 'sensitive'));
 	embelcotaxSend($export->csv(), $base . '.csv', 'text/csv; charset=utf-8');
 } elseif ($type === 'pdfsummary' || $type === 'pdfforms') {
 	$export = new EmbelcotaxExport($decl, $user->hasRight('embelcotax', 'sensitive'));
 	$fiche = GETPOSTINT('fiche') ?: null;
+	if ($fiche) {
+		// One form: same restriction as the form page and the third party card.
+		$resf = $db->query("SELECT fk_soc FROM " . MAIN_DB_PREFIX . "embelcotax_fiche WHERE rowid = " . (int) $fiche . " AND fk_declaration = " . (int) $decl->id . " AND entity = " . (int) $conf->entity);
+		$objf = $resf ? $db->fetch_object($resf) : null;
+		if (!$objf) {
+			accessforbidden($langs->trans('EBTErrorFicheNotFound'));
+		}
+		restrictedArea($user, 'societe', (int) $objf->fk_soc, '&societe');
+	} elseif ($allowedSocids !== null) {
+		accessforbidden($langs->trans('EBTNeedAllThirdParties'));
+	}
 	$content = $export->pdf($type === 'pdfsummary' ? 'summary' : 'forms', $fiche);
 	embelcotaxSend($content, $base . ($type === 'pdfsummary' ? '-summary' : '-forms' . ($fiche ? '-' . $fiche : '')) . '.pdf', 'application/pdf');
 } else {

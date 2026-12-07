@@ -83,6 +83,9 @@ modules *Tiers* et *Fournisseurs* activés.
    module externe*, ou décompressez-le dans `htdocs/custom/` (dossier
    `embelcotax`). Avec Git :
    `git clone https://github.com/momodemo333/embelcotax.git htdocs/custom/embelcotax`.
+   En production, préférez le zip : un clone place aussi `.git/` et `tests/`
+   sous la racine web (`tests/` est fermé par un `.htaccess` sous Apache ;
+   fermez `.git/` dans la configuration du serveur web).
 2. Activez **emBelcotax** dans *Configuration → Modules* (modules financiers).
 3. Ouvrez la configuration : débiteur (votre société : dénomination, n° BCE,
    adresse) et personne de contact (e-mail et langue obligatoires pour Belcotax).

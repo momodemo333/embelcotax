@@ -12,6 +12,12 @@
  * GNU General Public License for more details.
  */
 
+// Not a page: nothing to run when the file is requested directly.
+if (!defined('DOL_VERSION') && PHP_SAPI !== 'cli') {
+	http_response_code(403);
+	exit;
+}
+
 /**
  * \defgroup embelcotax Module emBelcotax
  * \brief    Belgian 281.50 tax forms (fees, commissions, benefits in kind)
@@ -46,7 +52,7 @@ class modEmbelcotax extends DolibarrModules
 		$this->editor_url = 'https://www.e-dem.com';
 
 		// Keep in sync with EmbelcotaxMigrations::MODULE_VERSION, ActionsEmbelcotax and VERSION.
-		$this->version = '1.0.1';
+		$this->version = '1.1.0';
 		$this->const_name = 'MAIN_MODULE_' . strtoupper($this->name);
 		$this->picto = 'fa-file-invoice-dollar';
 		$this->url_last_version = $this->edemVersionCheckUrl('https://www.e-dem.com/dolibarr/embelcotax/last_version.php');

@@ -277,3 +277,5 @@ EBTAnomaly_DefaultRubricMissing = rubrique par défaut à choisir
 EBTAnomalyHelp_DefaultRubricMissing = Sans rubrique par défaut, seules les lignes couvertes par une règle sont reprises ; les autres sont signalées dans la déclaration.
 EBTAlert_LinesWithoutRubric = lignes sans rubrique
 EBTResetDone = Montants calculés rétablis.
+EBTLimitedToYourThirdParties = Liste limitée aux tiers dont vous êtes commercial (vous n'avez pas le droit de voir tous les tiers) ; les totaux affichés ne portent que sur ces fiches.
+EBTNeedAllThirdParties = Cet export contient tous les bénéficiaires : il demande le droit de voir tous les tiers.

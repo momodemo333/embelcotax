@@ -7,6 +7,12 @@
  * (at your option) any later version.
  */
 
+// Not a page: nothing to run when the file is requested directly.
+if (!defined('DOL_VERSION') && PHP_SAPI !== 'cli') {
+	http_response_code(403);
+	exit;
+}
+
 /**
  * \file    class/embelcotaxexport.class.php
  * \ingroup embelcotax
@@ -25,6 +31,26 @@ class EmbelcotaxExport
 
 	/** @var bool Show national numbers in clear */
 	private $sensitive;
+
+	/**
+	 * Value of a CSV cell: a text a spreadsheet would read as a formula (first
+	 * character = + - @, tab, carriage return or line feed) is prefixed with a
+	 * quote.
+	 *
+	 * @param mixed $c Value
+	 * @return string
+	 */
+	public static function csvCell($c)
+	{
+		$c = (string) $c;
+		if ($c === '') {
+			return $c;
+		}
+		if ($c[0] === "\t" || $c[0] === "\r" || $c[0] === "\n") {
+			return "'" . $c;
+		}
+		return (strpos('=+-@', $c[0]) !== false && !is_numeric($c)) ? "'" . $c : $c;
+	}
 
 	/**
 	 * @param EmbelcotaxDeclaration $decl      Declaration
@@ -84,12 +110,7 @@ class EmbelcotaxExport
 		foreach ($rows as $r) {
 			$cells = array();
 			foreach ($r as $c) {
-				$c = (string) $c;
-				// No formula injection in spreadsheets.
-				if ($c !== '' && strpos('=+-@', $c[0]) !== false && !is_numeric($c)) {
-					$c = "'" . $c;
-				}
-				$cells[] = '"' . str_replace('"', '""', $c) . '"';
+				$cells[] = '"' . str_replace('"', '""', self::csvCell($c)) . '"';
 			}
 			$out .= implode(';', $cells) . "\r\n";
 		}

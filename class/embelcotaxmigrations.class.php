@@ -7,6 +7,12 @@
  * (at your option) any later version.
  */
 
+// Not a page: nothing to run when the file is requested directly.
+if (!defined('DOL_VERSION') && PHP_SAPI !== 'cli') {
+	http_response_code(403);
+	exit;
+}
+
 /**
  * \file    class/embelcotaxmigrations.class.php
  * \ingroup embelcotax
@@ -25,7 +31,7 @@ dol_include_once('/embelcotax/class/embelcotaxmigrationhelper.class.php');
 class EmbelcotaxMigrations
 {
 	/** Keep in sync with modEmbelcotax::$version */
-	const MODULE_VERSION = '1.0.1';
+	const MODULE_VERSION = '1.1.0';
 
 	/** Tables of the module, in creation order */
 	const TABLES = array('embelcotax_beneficiary', 'embelcotax_rule', 'embelcotax_declaration', 'embelcotax_fiche', 'embelcotax_log');

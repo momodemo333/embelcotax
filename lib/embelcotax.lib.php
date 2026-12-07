@@ -7,6 +7,12 @@
  * (at your option) any later version.
  */
 
+// Not a page: nothing to run when the file is requested directly.
+if (!defined('DOL_VERSION') && PHP_SAPI !== 'cli') {
+	http_response_code(403);
+	exit;
+}
+
 /**
  * \file    lib/embelcotax.lib.php
  * \ingroup embelcotax
@@ -213,4 +219,39 @@ function embelcotaxOutputDir()
 {
 	global $conf;
 	return DOL_DATA_ROOT . ((int) $conf->entity > 1 ? '/' . (int) $conf->entity : '') . '/embelcotax_private';
+}
+
+/**
+ * The pages of the module are accounting pages of the company: never for an
+ * external user (portal account attached to a third party).
+ *
+ * @param User $user User
+ * @return void
+ */
+function embelcotaxRefuseExternal($user)
+{
+	if (!empty($user->socid)) {
+		accessforbidden();
+	}
+}
+
+/**
+ * Third parties the user may see.
+ *
+ * @param DoliDB $db   Database handler
+ * @param User   $user User
+ * @return int[]|null  null = all third parties; otherwise the ids of the
+ *                     third parties he is sales representative of
+ */
+function embelcotaxAllowedSocids($db, $user)
+{
+	if (empty($user->socid) && $user->hasRight('societe', 'client', 'voir')) {
+		return null;
+	}
+	$ids = array();
+	$resql = $db->query("SELECT fk_soc FROM " . MAIN_DB_PREFIX . "societe_commerciaux WHERE fk_user = " . (int) $user->id);
+	while ($resql && ($obj = $db->fetch_object($resql))) {
+		$ids[] = (int) $obj->fk_soc;
+	}
+	return $ids;
 }

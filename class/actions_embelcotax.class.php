@@ -7,6 +7,12 @@
  * (at your option) any later version.
  */
 
+// Not a page: nothing to run when the file is requested directly.
+if (!defined('DOL_VERSION') && PHP_SAPI !== 'cli') {
+	http_response_code(403);
+	exit;
+}
+
 /**
  * \file    class/actions_embelcotax.class.php
  * \ingroup embelcotax
@@ -55,7 +61,7 @@ class ActionsEmbelcotax
 			return 0;
 		}
 		// Literal version first: no class loaded on every page once up to date.
-		if (getDolGlobalString('EMBELCOTAX_DB_VERSION') !== '1.0.1') {
+		if (getDolGlobalString('EMBELCOTAX_DB_VERSION') !== '1.1.0') {
 			dol_include_once('/embelcotax/class/embelcotaxmigrations.class.php');
 			if (getDolGlobalString('EMBELCOTAX_DB_VERSION') !== EmbelcotaxMigrations::MODULE_VERSION) {
 				EmbelcotaxMigrations::runIfNeeded($this->db);

@@ -277,3 +277,5 @@ EBTAnomaly_DefaultRubricMissing = standaardrubriek te kiezen
 EBTAnomalyHelp_DefaultRubricMissing = Zonder standaardrubriek worden alleen lijnen gedekt door een regel overgenomen; de andere worden gesignaleerd in de aangifte.
 EBTAlert_LinesWithoutRubric = lijnen zonder rubriek
 EBTResetDone = Berekende bedragen hersteld.
+EBTLimitedToYourThirdParties = Lijst beperkt tot de derden waarvan u vertegenwoordiger bent (u mag niet alle derden zien); de getoonde totalen gelden alleen voor deze fiches.
+EBTNeedAllThirdParties = Deze export bevat alle begunstigden: hij vereist het recht om alle derden te zien.

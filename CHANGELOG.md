@@ -1,5 +1,35 @@
 # Changelog
 
+## 1.1.0 — 2026-12-07
+
+Security hardening. No change to the computation of the forms nor to the
+Belcotax file.
+
+### Security
+- **Sales representatives only see their third parties.** The list of forms
+  of a year and the list of suppliers to qualify are now limited, for a user
+  who may not see all third parties, to the third parties he is sales
+  representative of, as the form page and the Belcotax tab already were. The
+  CSV export and the summary / all-forms PDF hold every beneficiary and are
+  refused to such a user; the PDF of one form applies the access rule of its
+  third party.
+- **External users** (portal accounts attached to a third party) are refused
+  on every page of the module, whatever rights they were given.
+- CSV export: a cell starting with a tab, a carriage return or a line feed is
+  neutralised like the ones starting with `=`, `+`, `-`, `@`.
+- Class and library files stop with a 403 when requested directly; `tests/`
+  (present only in a Git clone, not in the zip) carries a `.htaccess` that
+  closes it on Apache.
+
+### Behaviour change to know before upgrading
+A user holding "read" on emBelcotax without the Dolibarr right "see all third
+parties" no longer sees every beneficiary: give him that right if he must.
+Downloading the Belcotax file is unchanged (rights "declare" and "sensitive
+data").
+
+### Upgrade notes
+Replace the files. No database change.
+
 ## 1.0.1 — 2026-11-30
 
 The update check now sends anonymous statistics (version of the module, of

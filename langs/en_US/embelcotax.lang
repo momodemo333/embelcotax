@@ -277,3 +277,5 @@ EBTAnomaly_DefaultRubricMissing = default rubric to choose
 EBTAnomalyHelp_DefaultRubricMissing = Without default rubric, only lines matching a rule are taken; the others are signalled in the declaration.
 EBTAlert_LinesWithoutRubric = lines without rubric
 EBTResetDone = Computed amounts restored.
+EBTLimitedToYourThirdParties = List limited to the third parties you are sales representative of (you may not see all third parties); the totals shown only cover these forms.
+EBTNeedAllThirdParties = This export holds every beneficiary: it needs the right to see all third parties.

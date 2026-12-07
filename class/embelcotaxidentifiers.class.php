@@ -12,6 +12,12 @@
  * GNU General Public License for more details.
  */
 
+// Not a page: nothing to run when the file is requested directly.
+if (!defined('DOL_VERSION') && PHP_SAPI !== 'cli') {
+	http_response_code(403);
+	exit;
+}
+
 /**
  * \file    class/embelcotaxidentifiers.class.php
  * \ingroup embelcotax

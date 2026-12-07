@@ -44,6 +44,9 @@ $langs->loadLangs(array('bills', 'companies', 'embelcotax@embelcotax'));
 if (!isModEnabled('embelcotax') || !$user->hasRight('embelcotax', 'read')) {
 	accessforbidden();
 }
+embelcotaxRefuseExternal($user);
+// null = every third party; otherwise only those the user is sales representative of.
+$allowedSocids = embelcotaxAllowedSocids($db, $user);
 $canWrite = $user->hasRight('embelcotax', 'write');
 $canDeclare = $user->hasRight('embelcotax', 'declare');
 
@@ -186,6 +189,13 @@ if ($action === 'delete') {
 }
 
 $fiches = $decl->getFiches();
+if ($allowedSocids !== null) {
+	// Same restriction as the form and the third party tab.
+	$fiches = array_filter($fiches, function ($f) use ($allowedSocids) {
+		return in_array((int) $f['fk_soc'], $allowedSocids, true);
+	});
+	print info_admin($langs->trans('EBTLimitedToYourThirdParties'), 0, 0, 'info');
+}
 
 // Summary card.
 print '<div class="fichecenter"><div class="fichehalfleft">';
@@ -227,6 +237,9 @@ $problems = $decl->status === 0 ? $decl->blockingProblems() : array();
 if (!empty($problems)) {
 	print '<div class="error"><b>' . $langs->trans('EBTBlockingTitle') . '</b><ul>';
 	foreach ($problems as $p) {
+		if ($allowedSocids !== null && isset($p['socid']) && !in_array((int) $p['socid'], $allowedSocids, true)) {
+			continue;
+		}
 		$who = isset($p['socid']) ? '<a href="' . dol_buildpath('/embelcotax/beneficiary.php', 1) . '?socid=' . (int) $p['socid'] . '">' . dol_escape_htmltag($p['name']) . '</a>: ' : '<a href="' . dol_buildpath('/embelcotax/admin/setup.php', 1) . '">' . $langs->trans('Setup') . '</a>: ';
 		print '<li>' . $who . dol_escape_htmltag($langs->trans('EBTAnomaly_' . $p['code'])) . '</li>';
 	}

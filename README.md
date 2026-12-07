@@ -92,6 +92,9 @@ modules *Third parties* and *Suppliers* enabled.
    and install it from *Home → Setup → Modules → Deploy/install external
    module*, or unzip it into `htdocs/custom/` (folder `embelcotax`).
    With Git: `git clone https://github.com/momodemo333/embelcotax.git htdocs/custom/embelcotax`.
+   Prefer the zip in production: a clone also puts `.git/` and `tests/` under
+   the web root (`tests/` is closed by a `.htaccess` on Apache; close `.git/`
+   in your web server configuration).
 2. Enable **emBelcotax** in *Setup → Modules* (Financial modules).
 3. Open the setup: debtor (your company: name, BCE number, address) and
    contact person (e-mail and language are required by Belcotax).

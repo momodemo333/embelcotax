@@ -43,6 +43,7 @@ $langs->loadLangs(array('bills', 'companies', 'embelcotax@embelcotax'));
 if (!isModEnabled('embelcotax') || !$user->hasRight('embelcotax', 'read')) {
 	accessforbidden();
 }
+embelcotaxRefuseExternal($user);
 $canWrite = $user->hasRight('embelcotax', 'write');
 $sensitive = $user->hasRight('embelcotax', 'sensitive');
 
